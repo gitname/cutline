@@ -81,10 +81,20 @@ extension Document {
     func groupSelected() {
         guard canGroup, let front = objectsInOrder.last(where: { selection.contains($0.id) }) else { return }
         registrar()
+        group(in: front.layer)
+    }
+
+    /// Groups the selection without an undo step of its own (part of a bigger one, as Make Puzzle's).
+    func groupSelectionInPlace() {
+        guard canGroup, let front = objectsInOrder.last(where: { selection.contains($0.id) }) else { return }
+        group(in: front.layer)
+    }
+
+    private func group(in layer: UUID?) {
         let group = UUID()
         for i in objects.indices where selection.contains(objects[i].id) {
             objects[i].groups.insert(group, at: 0)
-            objects[i].layer = front.layer
+            objects[i].layer = layer
         }
         objects = stack { $0 }
     }

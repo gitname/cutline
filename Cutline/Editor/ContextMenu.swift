@@ -56,6 +56,8 @@ enum ContextMenu {
         }
         // Pieces that fit the mat, each on its own artboard (Editor/TileWindow.swift).
         menu.addItem(item(String(localized: "Tiling…"), isActive: doc.canTile) { doc.startTile() })
+        // Jigsaw pieces out of the selected picture or shape (Editor/PuzzleWindow.swift).
+        menu.addItem(item(String(localized: "Make Puzzle…"), isActive: doc.canMakePuzzle) { doc.startPuzzle() })
         menu.addItem(.separator())
         // File › Export… on the selection (Export.swift), as Illustrator's Export Selection…
         menu.addItem(item(String(localized: "Export Selection…"), isActive: algo && nsWindow != nil) {

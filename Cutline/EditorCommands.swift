@@ -201,6 +201,9 @@ struct EditorCommands: Commands {
         // Splits the selection (or the active artboard) into pieces that fit the mat: Editor/TileWindow.swift.
         Button("Tiling…") { act { $0.startTile() } }
             .disabled(!(doc?.canTile ?? false))
+        // Cuts the selected picture or shape into jigsaw pieces: Editor/PuzzleWindow.swift.
+        Button("Make Puzzle…") { act { $0.startPuzzle() } }
+            .disabled(!(doc?.canMakePuzzle ?? false))
         Divider()
         // The selected objects stay in the drawing and the print, but don't go to the machine (Model/DontCut.swift). The
         // check shows when none of them cuts (a mix shows the dash only in the right-click menu).

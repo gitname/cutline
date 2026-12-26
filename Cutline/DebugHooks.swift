@@ -138,6 +138,8 @@
 //   and let go of ⌥ (the Knife's straight line), [ and ] change the Eraser's size, and cmd+z undoes.
 //   Tiling (Model/Tiling.swift): in the keys, do:tile opens Object › Tiling… and do:tileNow:w,h,overlap,names tiles without
 //   it; CUTLINE_TEST_TILE=preset:mat12x12;overlap:5;names:0;tile|cancel drives the window (see `driveTileWindow`).
+//   Puzzle (Model/Puzzle.swift): in the keys, do:puzzle opens Object › Make Puzzle…; CUTLINE_TEST_PUZZLE=pieces:60;make
+//   drives the window (see `drivePuzzleWindow`), do:puzzleSample draws a heart, do:puzzleReport logs the objects.
 //   CUTLINE_HIDDEN=1 (with `open -g`) tests without showing up: the windows stay behind the desktop.
 #if DEBUG
 import AppKit
@@ -480,6 +482,30 @@ enum DebugHooks {
                 default: NSLog("CUTLINE_TEST rotate window: unknown step %@", step)
                 }
                 NSLog("CUTLINE_TEST rotate window: %@", step)
+            }
+        }
+    }
+
+    /// CUTLINE_TEST_PUZZLE: pieces:60;tab:0.1;shuffle;sleep:1;make|cancel, one every 0.4 s, in the Make Puzzle window
+    /// (opened by do:puzzle in the keys).
+    static func drivePuzzleWindow(settings: Binding<PuzzleSettings>, make: @escaping () -> Void, cancel: @escaping () -> Void) {
+        let steps = (ProcessInfo.processInfo.environment["CUTLINE_TEST_PUZZLE"] ?? "").split(separator: ";").map(String.init)
+        guard !steps.isEmpty else { return }
+        Task { @MainActor in
+            for step in steps {
+                try? await Task.sleep(for: .milliseconds(400))
+                let parts = step.split(separator: ":", maxSplits: 1).map(String.init)
+                let value = parts.count > 1 ? Double(parts[1]) : nil
+                switch parts[0] {
+                case "pieces": if let value { settings.wrappedValue.pieces = Int(value) }
+                case "tab": if let value { settings.wrappedValue.tab = value }
+                case "shuffle": settings.wrappedValue.seed &+= 1
+                case "sleep": if let value { try? await Task.sleep(for: .seconds(value)) }
+                case "make": make()
+                case "cancel": cancel()
+                default: NSLog("CUTLINE_TEST puzzle window: unknown step %@", step)
+                }
+                NSLog("CUTLINE_TEST puzzle window: %@", step)
             }
         }
     }
@@ -1082,6 +1108,15 @@ enum DebugHooks {
         // Object › Tiling… (Editor/TileWindow.swift): do:tile opens the window (CUTLINE_TEST_TILE drives it), and
         // do:tileNow:w,h,overlap,names (mm; names 0 or 1) tiles right away, without it.
         case "tile": doc.startTile()
+        // Object › Make Puzzle… (Editor/PuzzleWindow.swift): do:puzzle opens the window (CUTLINE_TEST_PUZZLE drives it);
+        // do:puzzleSample puts the What's New heart; do:puzzleReport logs the objects.
+        case "puzzle": doc.startPuzzle()
+        case "puzzleSample": doc.addPuzzleSample()
+        case "puzzleReport":
+            for o in doc.objectsInOrder {
+                NSLog("CUTLINE_TEST object: %@, cuts %d, off %d, groups %d, subpaths %d, selected %d", o.name, o.cutsLine ? 1 : 0,
+                      o.cutOff ? 1 : 0, o.groups.count, o.absoluteNodes.count, doc.selection.contains(o.id) ? 1 : 0)
+            }
         case _ where name.hasPrefix("tileNow:"):
             let v = name.dropFirst(8).split(separator: ",").compactMap { Double($0) }
             if v.count >= 2 {

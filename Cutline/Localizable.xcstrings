@@ -24120,6 +24120,294 @@
           }
         }
       }
+    },
+    "Make Puzzle…" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crear rompecabezas…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criar quebra-cabeça…"
+          }
+        }
+      }
+    },
+    "Make Puzzle" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crear rompecabezas"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criar quebra-cabeça"
+          }
+        }
+      }
+    },
+    "Cuts the selected image or shape into jigsaw pieces." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corta la imagen o la forma seleccionada en piezas de rompecabezas."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corta a imagem ou a forma selecionada em peças de quebra-cabeça."
+          }
+        }
+      }
+    },
+    "Pieces:" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piezas:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peças:"
+          }
+        }
+      }
+    },
+    "Tab size:" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamaño del encaje:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamanho do encaixe:"
+          }
+        }
+      }
+    },
+    "Small" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pequeño"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pequeno"
+          }
+        }
+      }
+    },
+    "Large" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grande"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grande"
+          }
+        }
+      }
+    },
+    "Pieces this small tear easily." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piezas tan pequeñas se rompen con facilidad."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peças tão pequenas rasgam fácil."
+          }
+        }
+      }
+    },
+    "The puzzle can’t be made from this shape." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede crear el rompecabezas con esta forma."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não dá para criar o quebra-cabeça com esta forma."
+          }
+        }
+      }
+    },
+    "Shuffle" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mezclar"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Embaralhar"
+          }
+        }
+      }
+    },
+    "Another set of tabs, with the same number of pieces." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otro dibujo de encajes, con el mismo número de piezas."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outro desenho de encaixes, com o mesmo número de peças."
+          }
+        }
+      }
+    },
+    "%lld pieces, about %@ each" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld piezas de unos %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld peças de cerca de %@"
+          }
+        }
+      }
+    },
+    "From %lld to %lld pieces." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De %lld a %lld piezas."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De %lld a %lld peças."
+          }
+        }
+      }
+    },
+    "Puzzle" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rompecabezas"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quebra-cabeça"
+          }
+        }
+      }
+    },
+    "Cutline 1.12 turns images and shapes into jigsaw puzzles." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cutline 1.12 convierte imágenes y formas en rompecabezas."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Cutline 1.12 transforma imagens e formas em quebra-cabeças."
+          }
+        }
+      }
+    },
+    "Puzzle maker" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creador de rompecabezas"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerador de quebra-cabeça"
+          }
+        }
+      }
+    },
+    "Select an image or a shape and choose Object › Make Puzzle…, then pick how many pieces you want. Cutline draws the cut lines." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecciona una imagen o una forma y elige Objeto › Crear rompecabezas… y luego indica cuántas piezas quieres. Cutline dibuja las líneas de corte."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecione uma imagem ou uma forma e escolha Objeto › Criar quebra-cabeça…, depois diga quantas peças você quer. O Cutline desenha as linhas de corte."
+          }
+        }
+      }
+    },
+    "The first Curio now cuts over the USB cable, with its 8.5 × 6 in mat on the list." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La primera Curio ahora corta por el cable USB, con su base de corte de 8,5 × 6 pulg en la lista."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A primeira Curio agora corta pelo cabo USB, com a base de corte de 8,5 × 6 pol na lista."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

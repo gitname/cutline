@@ -107,6 +107,7 @@ struct ReleaseHighlight: Identifiable {
         case "skipObjects": .jobSkip
         case "pauseStop": .jobPause
         case "export": .fileExport
+        case "puzzle": .puzzle
         default: .whatsNew
         }
     }
@@ -127,6 +128,7 @@ struct ReleaseHighlight: Identifiable {
         case "nest": .tryNest
         case "typeOnPath": .typeOnPath
         case "tiling": .tryTiling
+        case "puzzle": .tryPuzzle
         default: nil
         }
     }

@@ -59,6 +59,18 @@ struct WhatsNew {
     /// Newest first.
     static let all: [WhatsNew] = [
         WhatsNew(
+            version: "1.12",
+            summary: "Cutline 1.12 turns images and shapes into jigsaw puzzles.",
+            slides: [],
+            items: [
+                Item(id: 0, icon: .puzzle, title: "Puzzle maker",
+                     text: "Select an image or a shape and choose Object › Make Puzzle…, then pick how many pieces you want. Cutline draws the cut lines."),
+                Item(id: 1, icon: .settingsTabMachine, title: "Silhouette Curio",
+                     text: "The first Curio now cuts over the USB cable, with its 8.5 × 6 in mat on the list."),
+            ],
+            notes: URL(string: "https://github.com/joaogmcorrea/cutline/releases/tag/v1.12.0")!
+        ),
+        WhatsNew(
             version: "1.11",
             summary: "Cutline 1.11 brings the Knife and Eraser, panels and workspaces like Illustrator, and Don’t Cut.",
             slides: [],
@@ -339,6 +351,25 @@ extension Document {
         objects = [CanvasObject(shape: .ellipse, frame: CGRect(x: rect.midX - side / 2, y: rect.midY - side / 2, width: side, height: side))]
         selection = []
         tool = .typeOnPath
+    }
+
+    /// A filled heart on the active artboard, selected, for trying Make Puzzle (the window opens on it).
+    func addPuzzleSample() {
+        let rect = activeArtboard.rect
+        let side = min(rect.width, rect.height) * 0.75
+        func p(_ x: Double, _ y: Double) -> CGPoint {
+            CGPoint(x: rect.midX + (x - 0.5) * side, y: rect.midY + (y - 0.45) * side)
+        }
+        let outline = CGMutablePath()
+        outline.move(to: p(0.5, 0.95))
+        outline.addCurve(to: p(0.5, 0.22), control1: p(-0.25, 0.45), control2: p(0.12, -0.2))
+        outline.addCurve(to: p(0.5, 0.95), control1: p(0.88, -0.2), control2: p(1.25, 0.45))
+        outline.closeSubpath()
+        guard let free = CanvasObject.freePath(outline) else { return }
+        var heart = CanvasObject(shape: .shapePath(free.subpaths), frame: free.frame, strokeColor: CMYK(c: 100, m: 0, y: 0, k: 0))
+        heart.fill = CMYK(c: 0, m: 60, y: 45, k: 0)
+        objects = [heart]
+        selection = [heart.id]
     }
 
     /// A star bigger than the active artboard, for Try Tiling (the window opens on it).

@@ -32,6 +32,7 @@ Free, open source Silhouette software for Mac. Cutline is a native alternative t
 
 - **Cut by line color:** each stroke color gets its own material, force, speed, blade and passes. Drag the colors to choose what the machine cuts first.
 - **Nest** packs the pieces close together to save vinyl and paper, and **Tiling** splits a design bigger than the mat into pieces that fit.
+- **Make Puzzle** turns an image or a shape into a jigsaw puzzle with the number of pieces you choose.
 - Print & Cut with registration marks, on every Silhouette cutting mat.
 - A test cut to check the blade before the real one, and pause and stop while the machine cuts.
 - Sends over USB or Bluetooth, and remembers the settings in the file and in the app.
