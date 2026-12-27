@@ -458,15 +458,21 @@ public actor Cutter {
 
     // MARK: Consultas
 
+    /// What the first Curio answers with no mat loaded: "1" and a zero byte, without the ETX (PR 3's log, 26/12/2026).
+    /// With a mat its answers end in ETX like everyone's, and a "1" there still means moving.
+    static let curioUnloaded = Data([UInt8(ascii: "1"), 0])
+
     public func status() async throws -> Status {
         try await sendEscape(GPGL.enq, isQuery: true, timeout: jobWriteTimeout)
         let response: Data
         do {
-            response = try await read(timeout: 5)
+            // The Curio's answers are two bytes. Asking for just those doesn't wait 5 s for an ETX that won't come.
+            response = try await read(maxLength: isCurio ? 2 : 64, timeout: 5)
         } catch CutterError.timeout {
             log("no response to the status request")
             return .noResponse
         }
+        if isCurio, response == Self.curioUnloaded { return .unloaded }
         guard response.last == GPGL.etx else { throw CutterError.badResponse(Self.printable(response)) }
         let body = String(decoding: response.dropLast(), as: UTF8.self)
         switch body {
@@ -476,6 +482,8 @@ public actor Cutter {
         default: return .other(body)
         }
     }
+
+    private var isCurio: Bool { hardware.productID == Hardware.idCurio }
 
     public func firmwareVersion() async throws -> String? {
         try await query("FG", rxTimeout: 10)

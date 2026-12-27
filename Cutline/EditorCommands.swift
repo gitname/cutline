@@ -202,7 +202,7 @@ struct EditorCommands: Commands {
         Button("Tiling…") { act { $0.startTile() } }
             .disabled(!(doc?.canTile ?? false))
         // Cuts the selected picture or shape into jigsaw pieces: Editor/PuzzleWindow.swift.
-        Button("Make Puzzle…") { act { $0.startPuzzle() } }
+        Button { act { $0.startPuzzle() } } label: { NewLabel("Make Puzzle…", .puzzle) }
             .disabled(!(doc?.canMakePuzzle ?? false))
         Divider()
         // The selected objects stay in the drawing and the print, but don't go to the machine (Model/DontCut.swift). The
